@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>T9088 | User Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Custom Modal -->
+    <div class="app-modal" id="app-modal" role="presentation" hidden>
+      <section
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-message"
+      >
+        <div class="modal-icon info" id="modal-icon">i</div>
+        <h2 id="modal-title">Notice</h2>
+        <p id="modal-message">Your message will appear here.</p>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" id="modal-cancel" hidden>
+            Cancel
+          </button>
+
+          <button type="button" class="modal-confirm" id="modal-confirm">
+            Okay
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <main class="main-container">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+
+          <div>
+            <h2>USER</h2>
+            <span>MANAGEMENT SYSTEM</span>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <span class="status-dot"></span>
+          <span class="status-text">System Online</span>
+        </div>
+      </nav>
+
+      <!-- Header -->
+      <section class="page-header">
+        <div>
+          <p class="breadcrumb">OVERVIEW / USERS</p>
+
+          <h1>User Management</h1>
+
+          <p class="subtitle">
+            Manage your users, their information and records.
+          </p>
+        </div>
+
+        <div class="date-label">✧ Admin Dashboard</div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats-container">
+        <div class="stat-card">
+          <div class="stat-icon purple">♧</div>
+
+          <div>
+            <p>Total Users</p>
+            <h2 id="total-users">0</h2>
+          </div>
+
+          <span class="stat-decoration">↗</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">◈</div>
+
+          <div>
+            <p>Active Records</p>
+            <h2 id="active-users">0</h2>
+          </div>
+
+          <span class="stat-decoration">↗</span>
+        </div>
+      </section>
+
+      <!-- User Form -->
+      <section class="form-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">USER DETAILS</span>
+
+            <h2>Create New User</h2>
+
+            <p>Enter the details below to add a new user.</p>
+          </div>
+
+          <div class="heading-icon">✎</div>
+        </div>
+
+        <form id="my-form" class="form-grid" novalidate>
+          <div class="input-group">
+            <label for="name">Name</label>
+
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter name"
+              autocomplete="name"
+              aria-describedby="name-error"
+            />
+
+            <small
+              class="error-message"
+              id="name-error"
+              aria-live="polite"
+            ></small>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+
+            <small
+              class="error-message"
+              id="email-error"
+              aria-live="polite"
+            ></small>
+          </div>
+
+          <div class="input-group">
+            <label for="age">Age</label>
+
+            <input
+              type="number"
+              id="age"
+              placeholder="Enter age"
+              min="1"
+              max="120"
+              step="1"
+              aria-describedby="age-error"
+            />
+
+            <small
+              class="error-message"
+              id="age-error"
+              aria-live="polite"
+            ></small>
+          </div>
+
+          <div class="input-group">
+            <label for="city">City</label>
+
+            <input
+              type="text"
+              id="city"
+              placeholder="Enter city"
+              autocomplete="address-level2"
+              aria-describedby="city-error"
+            />
+
+            <small
+              class="error-message"
+              id="city-error"
+              aria-live="polite"
+            ></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" id="clear-btn" class="reset-btn">Clear</button>
+
+            <button type="submit" id="submit" class="submit-btn">
+              + Add User
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- User Table -->
+      <section class="table-section">
+        <div class="section-heading table-heading">
+          <div>
+            <span class="section-label">DATABASE</span>
+
+            <h2>User Directory</h2>
+
+            <p>View and manage all registered users.</p>
+          </div>
+
+          <span class="record-badge">
+            <span id="record-count">0</span> Records
+          </span>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="table-controls">
+          <div class="search-box">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="search"
+              placeholder="Search name, email or city..."
+              aria-label="Search users"
+            />
+          </div>
+
+          <select id="city-filter" aria-label="Filter by city">
+            <option value="">All Cities</option>
+          </select>
+
+          <select id="sort-users" aria-label="Sort users">
+            <option value="default">Default Order</option>
+            <option value="asc">Name A - Z</option>
+            <option value="desc">Name Z - A</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>USER</th>
+                <th>EMAIL ADDRESS</th>
+                <th>AGE</th>
+                <th>CITY</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody id="user-table-body">
+              <!-- Dynamic user data -->
+            </tbody>
+          </table>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">♧</div>
+
+            <h3>No users found</h3>
+
+            <p>Add your first user or change your search.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>© 2026 Management System</p>
+
+        <p>Designed with precision <span>✦</span></p>
+      </footer>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>
